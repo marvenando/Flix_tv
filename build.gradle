@@ -1,0 +1,64 @@
+plugins {
+    id 'com.android.application' version '8.2.2'
+}
+
+android {
+    namespace 'pk.cinejoy.tv'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'pk.cinejoy.tv'
+        minSdk 24
+        targetSdk 34
+        versionCode 14
+        versionName '3.4'
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src']
+            res.srcDirs = ['res']
+            assets.srcDirs = ['assets']
+        }
+    }
+
+    signingConfigs {
+        release {
+            def ksProps = new Properties()
+            def ksFile = rootProject.file('keystore.properties')
+            if (ksFile.exists()) {
+                ksFile.withInputStream { ksProps.load(it) }
+            }
+            storeFile file(ksProps.getProperty('storeFile', System.getenv('CINEJOY_STORE_FILE') ?: 'cinejoy-release.jks'))
+            storePassword ksProps.getProperty('storePassword', System.getenv('CINEJOY_STORE_PASSWORD') ?: '')
+            keyAlias ksProps.getProperty('keyAlias', System.getenv('CINEJOY_KEY_ALIAS') ?: 'cinejoy')
+            keyPassword ksProps.getProperty('keyPassword', System.getenv('CINEJOY_KEY_PASSWORD') ?: '')
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/**', 'DebugProbesKt.bin', 'kotlin/**']
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.media3:media3-exoplayer:1.2.1'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.2.1'
+}

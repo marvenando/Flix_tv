@@ -1,0 +1,7 @@
+-dontwarn androidx.media3.**
+-keep class androidx.media3.exoplayer.hls.** { *; }
+-keep class androidx.media3.extractor.** { *; }
+-keepclassmembers class pk.cinejoy.tv.MainActivity { *; }
+-keepclassmembers class pk.cinejoy.tv.NativePlayerActivity { *; }
+-keepclassmembers class pk.cinejoy.tv.DohResolver { *; }
+-keepclassmembers class pk.cinejoy.tv.LanSyncManager { *; }
