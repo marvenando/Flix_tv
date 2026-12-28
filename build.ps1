@@ -16,7 +16,7 @@ $projDir = $PSScriptRoot
 $distDir = "$projDir\dist"
 New-Item -ItemType Directory -Force -Path $distDir | Out-Null
 
-Write-Output "=== Building CineJoy TV v3.4 ==="
+Write-Output "=== Building CineJoy TV v3.6 ==="
 Push-Location $projDir
 & $gradleBin assembleRelease --no-daemon
 $code = $LASTEXITCODE
@@ -27,7 +27,7 @@ $builtApk = "$projDir\build\outputs\apk\release\CineJoyTV-release.apk"
 if (-not (Test-Path $builtApk)) {
   $builtApk = (Get-ChildItem "$projDir\build\outputs\apk\release\*.apk" | Select-Object -First 1).FullName
 }
-$finalApk = "$distDir\CineJoy-TV-v3.4.apk"
+$finalApk = "$distDir\CineJoy-TV-v3.6.apk"
 Copy-Item -Force $builtApk $finalApk
 
 Write-Output "=== Verifying APK Signature ==="
@@ -36,11 +36,11 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 $sha256 = (Get-FileHash -Algorithm SHA256 $finalApk).Hash.ToLower()
 $meta = [ordered]@{
-  versionCode = 14
-  versionName = "3.4"
-  apkUrl = "https://github.com/marvenando/Flix_tv/releases/download/v3.4/CineJoy-TV-v3.4.apk"
+  versionCode = 16
+  versionName = "3.6"
+  apkUrl = "https://github.com/marvenando/Flix_tv/releases/download/v3.6/CineJoy-TV-v3.6.apk"
   sha256 = $sha256
-  changelog = "Configured GitHub Releases auto-updater (marvenando/Flix_tv)"
+  changelog = "Clean Check Update dialog (removed Change URL button)"
 }
 $meta | ConvertTo-Json -Depth 3 | Set-Content -Encoding UTF8 "$distDir\version.json"
 Write-Output "Generated template: $distDir\version.json (sha256=$sha256)"

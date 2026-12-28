@@ -778,7 +778,7 @@ public class MainActivity extends Activity {
         card.setLayoutParams(cardParams);
 
         quickMenuTitleView = new TextView(this);
-        quickMenuTitleView.setText(t("CineJoy TV v3.4 - Menu Cepat", "CineJoy TV v3.4 - Quick Menu"));
+        quickMenuTitleView.setText(t("CineJoy TV v3.6 - Menu Cepat", "CineJoy TV v3.6 - Quick Menu"));
         quickMenuTitleView.setTextColor(Color.parseColor("#95FF50"));
         quickMenuTitleView.setTextSize(15.5f);
         quickMenuTitleView.setTypeface(null, android.graphics.Typeface.BOLD);
@@ -903,7 +903,7 @@ public class MainActivity extends Activity {
         });
         card.addView(btnUrlMenu);
 
-        btnCheckUpdate = createMenuButton(t("Cek Update (v3.4)", "Check Update (v3.4)"), new View.OnClickListener() {
+        btnCheckUpdate = createMenuButton(t("Cek Update (v3.6)", "Check Update (v3.6)"), new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 hideQuickMenu();
@@ -1070,7 +1070,7 @@ public class MainActivity extends Activity {
 
     private void updateQuickMenuLabels() {
         if (quickMenuTitleView != null) {
-            quickMenuTitleView.setText(t("CineJoy TV v3.4 - Menu Cepat", "CineJoy TV v3.4 - Quick Menu"));
+            quickMenuTitleView.setText(t("CineJoy TV v3.6 - Menu Cepat", "CineJoy TV v3.6 - Quick Menu"));
         }
         if (phoneMenuButton != null) {
             // On Phones/Tablets, ALWAYS keep the floating ≡ button accessible even in TV Preview Mode
@@ -1118,7 +1118,7 @@ public class MainActivity extends Activity {
         if (btnReloadMenu != null) btnReloadMenu.setText(t("Muat Ulang (Reload)", "Reload Page"));
         if (btnHomeMenu != null) btnHomeMenu.setText(t("Beranda (Home)", "Home"));
         if (btnUrlMenu != null) btnUrlMenu.setText(t("Ganti URL / Domain", "Change URL / Domain"));
-        if (btnCheckUpdate != null) btnCheckUpdate.setText(t("Cek Update (v3.4)", "Check Update (v3.4)"));
+        if (btnCheckUpdate != null) btnCheckUpdate.setText(t("Cek Update (v3.6)", "Check Update (v3.6)"));
         if (btnCloseMenu != null) btnCloseMenu.setText(t("Tutup Menu", "Close Menu"));
         if (btnExitMenu != null) btnExitMenu.setText(t("Keluar Aplikasi", "Exit App"));
         if (errorTitleView != null) errorTitleView.setText(t("Tidak Dapat Terhubung", "Connection Failed"));

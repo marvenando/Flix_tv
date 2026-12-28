@@ -266,12 +266,6 @@ public final class AppUpdater {
                                         .setTitle(isEnglish ? "Up to Date" : "Sudah Versi Terbaru")
                                         .setMessage((isEnglish ? "Current version: v" : "Versi aktif: v") + curName + " (" + curCode + ")")
                                         .setPositiveButton("OK", null)
-                                        .setNeutralButton(isEnglish ? "Change URL" : "Ubah URL", new DialogInterface.OnClickListener() {
-                                            @Override
-                                            public void onClick(DialogInterface dialog, int which) {
-                                                showConfigDialog(activity, isEnglish, true);
-                                            }
-                                        })
                                         .show();
                             }
                         }
@@ -287,12 +281,6 @@ public final class AppUpdater {
                                         .setTitle(isEnglish ? "Update Check Failed" : "Gagal Cek Update")
                                         .setMessage(e.getClass().getSimpleName() + ": " + e.getMessage())
                                         .setPositiveButton("OK", null)
-                                        .setNeutralButton(isEnglish ? "Change URL" : "Ubah URL", new DialogInterface.OnClickListener() {
-                                            @Override
-                                            public void onClick(DialogInterface dialog, int which) {
-                                                showConfigDialog(activity, isEnglish, true);
-                                            }
-                                        })
                                         .show();
                             }
                         });

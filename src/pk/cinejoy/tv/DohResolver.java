@@ -206,7 +206,7 @@ public final class DohResolver {
             conn.setConnectTimeout(3000);
             conn.setReadTimeout(3000);
             conn.setRequestProperty("Accept", "application/dns-json");
-            conn.setRequestProperty("User-Agent", "CineJoyTV/3.4");
+            conn.setRequestProperty("User-Agent", "CineJoyTV/3.6");
             if (conn instanceof HttpsURLConnection) {
                 // Use shared CA-verifying socket factory so Android 7-9 Smart TVs with older
                 // system root stores can still query DoH endpoints (1.1.1.1 / 8.8.8.8 / dns.google)

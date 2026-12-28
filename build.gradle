@@ -10,8 +10,8 @@ android {
         applicationId 'pk.cinejoy.tv'
         minSdk 24
         targetSdk 34
-        versionCode 14
-        versionName '3.4'
+        versionCode 16
+        versionName '3.6'
     }
 
     sourceSets {
